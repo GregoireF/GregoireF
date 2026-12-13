@@ -47,25 +47,13 @@ export const syncLabels = async (repo: string, token: string): Promise<SyncRepor
   }
 };
 
-/** Profile as code: pushes `account` and `repository` from the config to GitHub. */
+/**
+ * Profile as code: pushes `account` from the config to GitHub. This repository's
+ * description, topics and settings are owned by GregoireF/iac.
+ */
 export const syncProfile = async (config: ProfileConfig, token: string): Promise<SyncReport[]> => {
-  const repo = `/repos/${config.login}/${config.login}`;
   const steps: [string, () => Promise<unknown>][] = [
     ["account", () => rest(token, "PATCH", "/user", { name: config.name, location: config.location, ...config.account })],
-    [
-      "repository",
-      () =>
-        rest(token, "PATCH", repo, {
-          description: config.repository.description,
-          homepage: config.repository.homepage,
-          // Issues carry the playable terminal and the auto-heal reports.
-          has_issues: true,
-          has_wiki: false,
-          has_projects: false,
-          has_discussions: false,
-        }),
-    ],
-    ["topics", () => rest(token, "PUT", `${repo}/topics`, { names: config.repository.topics })],
   ];
   const report: SyncReport[] = [];
   for (const [step, run] of steps) {

@@ -21,12 +21,6 @@ export default defineProfile({
     hireable: true,
   },
 
-  repository: {
-    description: "My GitHub profile. Every card is drawn by a small TypeScript generator and refreshed by GitHub Actions.",
-    homepage: "https://github.com/GregoireF",
-    topics: ["profile-readme", "github-actions", "svg", "bun", "typescript", "automation"],
-  },
-
   availability: {
     open: true,
     kinds: ["Full-time", "Freelance", "Contract"],

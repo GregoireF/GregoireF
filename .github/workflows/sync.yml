@@ -1,8 +1,8 @@
 name: Profile sync
 
-# Profile as code: pushes the `account` and `repository` blocks of
-# profile.config.ts to GitHub (bio, location, website, description, topics),
-# and keeps the labels the automation relies on.
+# Profile as code: pushes the `account` block of profile.config.ts to
+# GitHub (bio, location, website), and keeps the labels the automation
+# relies on. The repository's description and topics belong to GregoireF/iac.
 
 on:
   push:
@@ -16,7 +16,7 @@ permissions: {}
 
 jobs:
   sync:
-    name: Sync account, repository and labels
+    name: Sync account and labels
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

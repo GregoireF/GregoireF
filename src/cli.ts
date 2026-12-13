@@ -13,7 +13,7 @@ const USAGE = `usage: bun src/cli.ts <command>
   build [--open]                     README, every card, and local preview pages in dist/
   readme [--check]                   write README.md, or exit 2 if it's out of date
   cards [--publish] [--film] [--drift]   render cards (CI publishes them to the output branch)
-  sync                               push account, repo settings and labels to GitHub
+  sync                               push account settings and labels to GitHub
   play run | play respond            the two jobs of the Play workflow
   heal                               the Auto-heal workflow`;
 
