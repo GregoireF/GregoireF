@@ -33,7 +33,7 @@ flowchart LR
 | :-- | :-- | :-- |
 | [Cards](../.github/workflows/cards.yml) | every 30 minutes, on push | renders every card and pushes `output` if something changed |
 | [Play](../.github/workflows/play.yml) | an issue titled `run: …` | runs an allowlisted command on the latest release and replies |
-| [Profile sync](../.github/workflows/sync.yml) | config changes | pushes bio, location, website, repo topics and labels to GitHub |
+| [Profile sync](../.github/workflows/sync.yml) | config changes | pushes bio, location, website and labels to GitHub; the repository's description and topics come from [iac](https://github.com/GregoireF/iac) |
 | [CI](../.github/workflows/ci.yml) | push, pull request | Biome, types, tests, README check, markdownlint, actionlint, zizmor |
 | [Links](../.github/workflows/links.yml) | weekly | lychee checks every link |
 | [Scorecard](../.github/workflows/scorecard.yml) | weekly | OpenSSF Scorecard |

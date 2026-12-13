@@ -44,8 +44,6 @@ export interface ProfileConfig {
   intro: string[];
   /** Synced to the GitHub account by `bun run sync` (with `name` and `location`). */
   account: { bio: string; blog: string; company: string; hireable: boolean };
-  /** Synced to this repository's settings. */
-  repository: { description: string; homepage: string; topics: string[] };
   availability: { open: boolean; kinds: string[]; note: string };
   contact: { email: string; linkedin: string; kofi?: string };
   showcase: {
