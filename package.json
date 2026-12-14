@@ -15,14 +15,14 @@
     "test": "bun test"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.9",
+    "@biomejs/biome": "^2.6.10",
     "@types/bun": "^1.4.5",
     "@types/fontkit": "^2.0.9",
     "fontkit": "^3.0.0",
     "geist": "^1.9.2",
-    "knip": "^6.49.0",
-    "simple-icons": "^16.39.0",
-    "subset-font": "^2.9.0",
+    "knip": "^6.53.0",
+    "simple-icons": "^16.40.0",
+    "subset-font": "^2.10.0",
     "typescript": "^7.0.2"
   }
 }
