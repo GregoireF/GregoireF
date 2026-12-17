@@ -41,8 +41,9 @@ jobs:
       - run: bun install --frozen-lockfile
       - name: Film the hero if needed, render, publish, check README drift
         env:
-          # Reading: the account token sees the full contribution calendar.
-          GH_TOKEN: ${{ secrets.METRICS_TOKEN || github.token }}
+          # Reading: public data only. The calendar includes private contributions as
+          # counts when the profile shows them, so no personal token is needed.
+          GH_TOKEN: ${{ github.token }}
           # Writing: the workflow token, so commits and issues come from the bot.
           PUBLISH_TOKEN: ${{ github.token }}
           WAKATIME_API_KEY: ${{ secrets.WAKATIME_TOKEN }}
