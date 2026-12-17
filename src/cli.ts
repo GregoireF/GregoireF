@@ -4,7 +4,7 @@ import { config, log, REPO, summary } from "./commands/env";
 import { heal } from "./commands/heal";
 import { playRespond, playRun } from "./commands/play";
 import { resolveToken } from "./data/github";
-import { syncLabels, syncProfile } from "./sync";
+import { type SyncReport, syncLabels, syncProfile } from "./sync";
 
 const [command, ...args] = process.argv.slice(2);
 const flag = (name: string) => args.includes(`--${name}`);
@@ -18,8 +18,12 @@ const USAGE = `usage: bun src/cli.ts <command>
   heal                               the Auto-heal workflow`;
 
 const sync = async () => {
-  const token = await resolveToken();
-  const report = [...(await syncProfile(config, token)), await syncLabels(REPO, process.env.LABELS_TOKEN ?? token)];
+  // In CI the account step needs PROFILE_TOKEN; without it the step is skipped, and labels still sync.
+  const token = process.env.CI ? (process.env.GH_TOKEN ?? "") : await resolveToken();
+  const account: SyncReport[] = token
+    ? await syncProfile(config, token)
+    : [{ step: "account", ok: true, detail: "skipped: no PROFILE_TOKEN secret" }];
+  const report = [...account, await syncLabels(REPO, process.env.LABELS_TOKEN || token)];
   for (const r of report) log(`${r.ok ? "✓" : "✗"} ${r.step}: ${r.detail}`);
   summary(`### Profile sync\n${report.map((r) => `- ${r.ok ? "✓" : "✗"} **${r.step}**: ${r.detail}`).join("\n")}`);
   if (report.some((r) => !r.ok)) process.exit(1);
